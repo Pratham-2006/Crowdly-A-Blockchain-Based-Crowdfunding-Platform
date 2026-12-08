@@ -784,9 +784,14 @@ export default function App() {
       <header className="border-b-[3px] border-black bg-white/95 backdrop-blur-sm sticky top-0 z-40">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3.5">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl border-[3px] border-black bg-[#FFD84D] px-3.5 py-1 text-2xl font-extrabold shadow-[4px_4px_0_0_#000]">
-              Crowdly
-            </div>
+            <a href="#top" className="flex items-center gap-2.5 group">
+              <img
+                src="/favicon.svg"
+                alt="Crowdly logo"
+                className="h-9 w-9 shrink-0 transition-transform group-hover:scale-105"
+              />
+              <span className="text-2xl font-extrabold tracking-tight">Crowdly</span>
+            </a>
             <span className="hidden sm:inline-block rounded-full border-[2px] border-black bg-[#E2F1FF] px-3 py-0.5 text-xs font-black uppercase tracking-wider">
               BCT Mini-Project
             </span>
