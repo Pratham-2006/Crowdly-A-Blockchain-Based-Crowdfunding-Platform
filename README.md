@@ -4,6 +4,7 @@ A blockchain mini project (BCT) implementing transparent, decentralized crowdfun
 
 Backers contribute ETH to a smart contract that holds funds in escrow. Instead of releasing 100% of the funds upfront to creators upon reaching a goal (which introduces exit-scam / rug-pull risks), funds are disbursed in progressive tranches upon backer consensus. If a creator abandons a project or fails to deliver, backers can claim emergency pro-rata refunds of remaining escrowed funds.
 
+**Live App:** [https://crowdly-smoky.vercel.app](https://crowdly-smoky.vercel.app)  
 **Network:** Ethereum Sepolia testnet  
 **Contract:** `0x10eE6C13eE0FAdA86F40cdaD459F62A6d52d0dd4`  
 **Explorer:** [https://sepolia.etherscan.io/address/0x10eE6C13eE0FAdA86F40cdaD459F62A6d52d0dd4](https://sepolia.etherscan.io/address/0x10eE6C13eE0FAdA86F40cdaD459F62A6d52d0dd4)
@@ -24,11 +25,13 @@ Backers contribute ETH to a smart contract that holds funds in escrow. Instead o
 - **Scalable Pagination:** `getCampaignsPaginated(offset, limit)` for gas-efficient querying.
 
 ### 2. Frontend & User Experience (UX)
-- **"Browse First, Connect Later":** Anyone can explore active campaigns, stats, and project details in read-only mode without being forced to connect a wallet first.
-- **Search & Category Navigation:** Real-time search across titles, descriptions, categories (`Tech`, `Creative`, `Community`, `Web3`), and creators.
-- **Sorting Options:** Sort by `Newest`, `Most Funded`, `Ending Soon`, and `Highest Goal`.
-- **Dual Currency Valuation:** Real-time ETH and USD conversions (e.g., `0.5 ETH (~$1,600 USD)`).
-- **Interactive Project Modal:** Deep project inspection view featuring high-res media, full pitch narrative, visual milestone roadmap, proof-of-work links, backer feed, and live voting controls.
+- **"Browse First, Connect Later":** Anyone can explore active campaigns, stats, and project details in read-only mode via public Sepolia RPC without connecting a wallet first.
+- **Search, Category & Status Filtering:** Real-time search across titles, descriptions, categories (`Tech`, `Creative`, `Community`, `Web3`, `General`) with live campaign counts, status filters (`Active`, `Funded`, `Missed Goal`, `Milestone Escrow`, `Backed by Me`, `Created by Me`), and sorting (`Newest`, `Most Funded`, `Ending Soon`, `Highest Goal`).
+- **"My Activity" Dashboard:** Connected wallets see total ETH pledged, backed/created counts, open milestone votes awaiting decision, and one-click claimable withdrawals or refunds.
+- **Real-Time On-Chain Sync & Tx Feedback:** Subscribes to contract events (`Contributed`, `CampaignCreated`, `MilestoneVoted`, etc.) for automatic updates, includes clickable Etherscan transaction links in toasts, and warns before submitting pledges that exceed wallet balance.
+- **Form Draft Persistence & Mobile Polish:** Auto-saves campaign drafts to `localStorage`, provides duration presets (`7d`, `14d`, `30d`), equal-split milestone calculation, live image previews, and a collapsible mobile campaign launcher.
+- **Beginner Onboarding:** Built-in **How It Works** guide modal and contextual **"What's this?"** explainers covering Milestone Escrow, weighted voting, pro-rata refunds, and Sepolia test ETH.
+- **Dual Currency Valuation & Interactive Modal:** Real-time ETH/USD conversions, shareable deep-links (`/#campaign-<id>`), visual milestone roadmap, proof-of-work links, backer ledger with contribution shares, and live voting controls.
 
 ---
 
@@ -38,7 +41,7 @@ Backers contribute ETH to a smart contract that holds funds in escrow. Instead o
 | :--- | :--- |
 | **Smart Contract** | Solidity 0.8.28 with `viaIR` & optimization (200 runs) |
 | **Testing & Dev** | Hardhat 2, Chai, Hardhat Network Helpers (25 passing unit tests) |
-| **Frontend** | React 19, Vite, Tailwind CSS (Neo-Brutalist design) |
+| **Frontend** | React 19, Vite, Tailwind CSS, `motion`, `lucide-react` (Neo-Brutalist design) |
 | **Web3 Client** | Ethers.js v6, Browser Wallet (MetaMask, Rabby) + Public RPC fallback |
 | **Network** | Hardhat local node, Sepolia testnet |
 
