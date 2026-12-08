@@ -55,7 +55,6 @@ const field =
 const CATEGORIES = ["All", "Tech", "Creative", "Community", "Web3", "General"];
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap');
 body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: #FFFDF7; color: #000; }
 @keyframes toast-in { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
 .toast-in { animation: toast-in .2s ease-out; }
@@ -886,34 +885,28 @@ export default function App() {
                 <span>Decentralized Milestone Escrow & Governance</span>
               </motion.div>
 
-              <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">
-                {"Fund transparent ideas. Protect backers with".split(" ").map((word, i) => (
-                  <motion.span
-                    key={`${word}-${i}`}
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.32, delay: i * 0.045, ease: "easeOut" }}
-                    className="inline-block mr-[0.26em]"
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-                <HeroRotatingPhrase />
-              </h1>
-
-              <motion.p
+              <motion.h1
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.35 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl"
+              >
+                Fund transparent ideas. Protect backers with <HeroRotatingPhrase />
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.12 }}
                 className="mt-4 max-w-2xl text-base md:text-lg font-semibold text-slate-900"
               >
                 Smart contracts release funds in progressive tranches only after backer consensus. If a creator fails to deliver, remaining escrowed funds are refunded pro-rata.
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.45 }}
+                transition={{ duration: 0.35, delay: 0.2 }}
                 className="mt-7 flex flex-wrap items-center gap-4"
               >
                 <Stat label="Total Campaigns" value={campaigns.length} bg="bg-white" />
@@ -1228,7 +1221,7 @@ export default function App() {
             {loading ? (
               <div className="grid gap-6 sm:grid-cols-2">
                 {[0, 1].map((i) => (
-                  <div key={i} className={`${box} h-80 animate-pulse bg-slate-200`} />
+                  <div key={i} className={`${box} h-[420px] animate-pulse bg-slate-200`} />
                 ))}
               </div>
             ) : filteredCampaigns.length === 0 ? (
@@ -1246,7 +1239,7 @@ export default function App() {
                 )}
               </div>
             ) : (
-              <motion.div layout className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-6 sm:grid-cols-2">
                 <AnimatePresence mode="popLayout">
                   {filteredCampaigns.map((c, idx) => (
                     <CampaignCard
@@ -1266,7 +1259,7 @@ export default function App() {
                     />
                   ))}
                 </AnimatePresence>
-              </motion.div>
+              </div>
             )}
           </section>
         </div>
@@ -1323,22 +1316,32 @@ function HeroRotatingPhrase() {
   const [idx, setIdx] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setIdx((i) => (i + 1) % HERO_PHRASES.length), 3000);
+    const id = setInterval(() => setIdx((i) => (i + 1) % HERO_PHRASES.length), 3200);
     return () => clearInterval(id);
   }, []);
 
   const current = HERO_PHRASES[idx];
 
   return (
-    <span className="inline-block align-baseline">
+    <span className="inline-grid align-baseline">
+      {/* Lock width & height to the widest phrase so rotation causes zero layout shift */}
+      {HERO_PHRASES.map((p) => (
+        <span
+          key={p.text}
+          aria-hidden="true"
+          className="col-start-1 row-start-1 invisible pointer-events-none rounded-2xl border-[3px] border-black px-3 py-0.5"
+        >
+          {p.text}
+        </span>
+      ))}
       <AnimatePresence mode="wait">
         <motion.span
           key={current.text}
-          initial={{ opacity: 0, y: 14, rotateX: -25 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          exit={{ opacity: 0, y: -14, rotateX: 25 }}
-          transition={{ duration: 0.28, ease: "easeOut" }}
-          className={`inline-block rounded-2xl border-[3px] border-black px-3 py-0.5 shadow-[4px_4px_0_0_#000] ${current.bg}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.24, ease: "easeOut" }}
+          className={`col-start-1 row-start-1 inline-block text-center rounded-2xl border-[3px] border-black px-3 py-0.5 shadow-[4px_4px_0_0_#000] ${current.bg}`}
         >
           {current.text}
         </motion.span>
@@ -1352,10 +1355,10 @@ function Stat({ label, value, subvalue, bg }) {
     <motion.div
       whileHover={{ y: -2 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
-      className={`rounded-2xl border-[3px] border-black px-4 py-2.5 shadow-[4px_4px_0_0_#000] ${bg}`}
+      className={`min-h-[84px] flex flex-col justify-between rounded-2xl border-[3px] border-black px-4 py-2.5 shadow-[4px_4px_0_0_#000] ${bg}`}
     >
       <div className="text-2xl font-extrabold leading-none">{value}</div>
-      {subvalue && <div className="text-xs font-bold opacity-90 mt-0.5">{subvalue}</div>}
+      <div className="text-xs font-bold opacity-90 mt-0.5">{subvalue || "\u00A0"}</div>
       <div className="mt-1 text-xs font-black uppercase tracking-wider">{label}</div>
     </motion.div>
   );
@@ -1852,11 +1855,10 @@ function CampaignCard({
 
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.25, delay: Math.min(index * 0.04, 0.2) }}
+      transition={{ duration: 0.22, delay: Math.min(index * 0.03, 0.15) }}
       whileHover={{ y: -3 }}
       className={`${box} relative flex flex-col justify-between overflow-hidden`}
     >
