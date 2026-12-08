@@ -792,9 +792,6 @@ export default function App() {
               />
               <span className="text-2xl font-extrabold tracking-tight">Crowdly</span>
             </a>
-            <span className="hidden sm:inline-block rounded-full border-[2px] border-black bg-[#E2F1FF] px-3 py-0.5 text-xs font-black uppercase tracking-wider">
-              BCT Mini-Project
-            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
