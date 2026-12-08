@@ -1,0 +1,14 @@
+{
+  "name": "crowdly-bct",
+  "version": "1.0.0",
+  "description": "Decentralized Crowdfunding with Milestone Escrow & Backer Governance (BCT Mini-Project)",
+  "scripts": {
+    "test": "npm --prefix contracts-app run test",
+    "simulate": "npm --prefix contracts-app run simulate",
+    "compile": "npm --prefix contracts-app run compile",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build"
+  },
+  "keywords": ["blockchain", "crowdfunding", "ethereum", "solidity", "react", "vite"],
+  "license": "MIT"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "contracts-app",
+  "version": "1.0.0",
+  "description": "Smart contracts and tests for Crowdly BCT",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "simulate": "hardhat run scripts/seed-and-simulate.js",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+  },
+  "keywords": ["crowdfunding", "ethereum", "solidity", "bct", "escrow"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.29.1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9"
+  }
+}
